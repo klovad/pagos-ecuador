@@ -518,6 +518,16 @@ wheels = [
 ]
 
 [[package]]
+name = "nucleo-ecuador"
+version = "0.1.0"
+source = { git = "https://github.com/klovad/nucleo-ecuador?tag=v0.1.0#d9fb4333716f47b635d5bafd2d36861cce5e978f" }
+dependencies = [
+    { name = "pandas" },
+    { name = "psycopg", extra = ["binary"] },
+    { name = "python-dotenv" },
+]
+
+[[package]]
 name = "numpy"
 version = "2.5.5"
 source = { registry = "https://pypi.org/simple" }
@@ -617,13 +627,13 @@ version = "0.0.1"
 source = { editable = "." }
 dependencies = [
     { name = "lxml" },
+    { name = "nucleo-ecuador" },
     { name = "openpyxl" },
     { name = "pandas" },
     { name = "pdfplumber" },
     { name = "playwright" },
     { name = "psycopg", extra = ["binary"] },
     { name = "pyarrow" },
-    { name = "python-dotenv" },
     { name = "requests" },
 ]
 
@@ -636,13 +646,13 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "lxml", specifier = ">=5.0" },
+    { name = "nucleo-ecuador", git = "https://github.com/klovad/nucleo-ecuador?tag=v0.1.0" },
     { name = "openpyxl", specifier = ">=3.1" },
     { name = "pandas", specifier = ">=2.2,<3" },
     { name = "pdfplumber", specifier = ">=0.11" },
     { name = "playwright", specifier = "==1.63.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.1,<4" },
     { name = "pyarrow", specifier = ">=16.0" },
-    { name = "python-dotenv", specifier = ">=1.0" },
     { name = "requests", specifier = ">=2.32" },
 ]
 

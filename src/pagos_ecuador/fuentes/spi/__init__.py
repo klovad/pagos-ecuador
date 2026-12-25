@@ -13,12 +13,12 @@ from datetime import date
 from pathlib import Path
 
 import psycopg
+from nucleo_ecuador.carga import upsert_via_temp
+from nucleo_ecuador.fuente import Archivo, Fuente, ResultadoCarga
 
 from pagos_ecuador.config.settings import RAW_DIR
-from pagos_ecuador.fuentes.base import Archivo, Fuente, ResultadoCarga
 from pagos_ecuador.fuentes.spi import parser as p
 from pagos_ecuador.nucleo import meta, sintesis
-from pagos_ecuador.nucleo.carga import upsert_via_temp
 
 log = logging.getLogger(__name__)
 

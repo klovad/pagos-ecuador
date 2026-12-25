@@ -18,7 +18,7 @@ contenido.bce.fin.ec (JSON, PDF)            sintesis.bce.fin.ec (Web Intelligenc
 | Ruta | Contenido |
 |---|---|
 | `src/pagos_ecuador/fuentes/<nombre>/` | Una carpeta por fuente con `descubrir`/`descargar`/`cargar` (G5) y su `refresco.sql` |
-| `src/pagos_ecuador/nucleo/` | Red con reintentos, `source_files`, COPY + CDC, calidad, exportación de Síntesis |
+| `src/pagos_ecuador/nucleo/` | Lo propio de estas fuentes: exportación de Síntesis. Lo común (descargas, COPY + CDC, calidad, migraciones, orquestación) viene del paquete [`nucleo-ecuador`](https://github.com/klovad/nucleo-ecuador) |
 | `sql/NN_*.sql` | Migraciones; registro en `meta_pagos.schema_migrations` |
 
 ## Fuentes

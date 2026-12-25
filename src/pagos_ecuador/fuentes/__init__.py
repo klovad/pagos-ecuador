@@ -4,7 +4,8 @@ de `Fuente` y registrarla aquí. El orden de FUENTES es el orden de `actualizar`
 Las fuentes planificadas, con su prioridad, están en docs/fuentes_datos.md.
 """
 
-from pagos_ecuador.fuentes.base import Archivo, Fuente
+from nucleo_ecuador.fuente import Archivo, Fuente
+
 from pagos_ecuador.fuentes.cce import Cce
 from pagos_ecuador.fuentes.documento_estadistico import DocumentoEstadistico
 from pagos_ecuador.fuentes.indicadores_pagos import IndicadoresPagos

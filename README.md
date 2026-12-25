@@ -1,51 +1,94 @@
-# pagos-ecuador
+# Sistemas de pago del Ecuador: datos abiertos
 
-Dominio **Pagos** del ecosistema de datos económicos públicos del Ecuador: los sistemas de
-pago que liquida el Banco Central del Ecuador y el pago directo.
+Reúne en Postgres los datos públicos de los sistemas de pago que administra el Banco Central
+del Ecuador (BCE): cuánto dinero se transfiere entre entidades, cuántas órdenes se rechazan
+y por qué.
 
-- **SPI** (Sistema de Pagos Interbancarios): órdenes por día hábil, sector de la entidad
-  ordenante, estado final (acreditada o motivo de rechazo) y cuenta beneficiaria en el BCE,
-  desde 2002. Exportado de Síntesis, el servidor de reportes del BCE.
-- **Pago directo** (transferencias en tiempo real de la ACH-TETR de Banred): valor y número
-  de operaciones anuales desde 2015, del Documento estadístico de infraestructuras de
-  mercado financiero. Es la única serie pública: el BCE no lo publica mensual ni por
-  entidad.
-- **Indicadores del portal:** montos mensuales del SPI, SCI, cámara de cheques, SPL y
-  recaudación de servicios básicos desde 2010, y la razón SPI/PIB y SCI/PIB.
+Es parte del proyecto [Datos económicos del Ecuador](https://github.com/klovad/economia-ecuador-docs),
+que explica cómo se conecta con los demás temas.
 
-Solo datos públicos: lo más fino es la cuenta de la entidad en el BCE, **nunca personas**.
+## Qué contiene
 
-Comparte la base Postgres del ecosistema (`benchmark_cartera_depositos`). Lo global
-(contrato de integración, decisiones globales, arquitectura) está en
-[`../economia-ecuador-docs/`](../economia-ecuador-docs/), y el alcance del dominio en
-[`dominios/pagos.md`](../economia-ecuador-docs/dominios/pagos.md).
-
-| Esquema | Capa | Quién lo ve |
+| Tema | Qué hay | Desde |
 |---|---|---|
-| `meta_pagos` | control: migraciones, archivos, corridas, calidad | ETL |
-| `staging_pagos` | datos tipados por fuente + cuarentena (`rechazo`) | ETL |
-| `pagos` | esquema estrella (consumo) | `marts_lectura` |
-| `ref` | dimensiones comunes (fecha); dueño: empresas-ecuador | `marts_lectura` |
+| SPI (transferencias interbancarias) | Órdenes por día, sector y estado, incluidos los motivos de rechazo | 2002 |
+| Cámara de Compensación Especializada | Montos mensuales | 2008 |
+| Otros sistemas (SCI, cheques, SPL, recaudación) | Montos mensuales y su relación con el PIB | 2010 |
+| Pago directo (tiempo real) | Valor y número de operaciones por año | 2015 |
 
-## Uso
+El dato más detallado es la cuenta de cada entidad en el BCE. **No hay datos de personas.**
+
+La lista completa, con el origen de cada archivo, está en
+[`docs/fuentes_datos.md`](docs/fuentes_datos.md).
+
+La descarga completa del SPI pesa cerca de 1 GB. Para probar, empieza con la fuente
+`indicadores_pagos`.
+
+## Cómo funciona
+
+1. **Descarga** el archivo oficial y lo guarda sin cambios en `data/raw/`.
+2. **Limpia** los datos y los pasa a tablas internas. Lo que no se puede interpretar se
+   aparta con su motivo; no se adivina.
+3. **Revisa** con reglas de calidad: que los totales cuadren, que no falten periodos. Un
+   error grave impide publicar.
+4. **Publica** las tablas y vistas para consultar.
+
+## Cómo usarlo
+
+**Antes de empezar** necesitas [uv](https://docs.astral.sh/uv/) y la base compartida ya
+creada, con las dimensiones comunes (`ref`). Los pasos y el orden están en la
+[guía general](https://github.com/klovad/economia-ecuador-docs#3-cómo-ponerlo-en-marcha).
 
 ```powershell
+# 1. Instalar
 uv sync
-uv run playwright install chromium   # solo si no está instalado (lo usa la fuente spi)
+uv run playwright install chromium    # navegador que usan las fuentes spi y cce
+
+# 2. Configurar: copia el ejemplo y pon en .env la contraseña de tu base
+copy .env.example .env
+
+# 3. Crear las tablas
 uv run pagos-ecuador migrate
-uv run pagos-ecuador actualizar                      # todas las fuentes
-uv run pagos-ecuador actualizar --fuentes spi        # una fuente
-uv run pagos-ecuador actualizar --sin-descarga       # recarga lo ya descargado
+
+# 4. Ver las fuentes disponibles
+uv run pagos-ecuador fuentes
+
+# 5. Descargar y cargar todo, o solo una fuente
+uv run pagos-ecuador actualizar
+uv run pagos-ecuador actualizar --fuentes indicadores_pagos
 ```
 
-`.env` apunta a la base compartida con el rol del ETL (ver `.env.example`).
+`actualizar` se puede repetir: solo carga lo nuevo.
+
+**Primera consulta:**
+
+```sql
+SELECT * FROM pagos.vw_spi_mes ORDER BY 1 DESC LIMIT 12;
+```
+
+## Esquemas en la base
+
+| Esquema | Para qué sirve |
+|---|---|
+| `pagos` | **Datos para consultar** |
+| `ref` | Dimensiones compartidas: fechas, territorio, actividades, países |
+| `staging_pagos` | Interno: datos limpios antes de publicar |
+| `meta_pagos` | Interno: registro de cargas y resultados de calidad |
 
 ## Documentación
 
-| Tema | Documento |
+| Si quieres… | Lee |
 |---|---|
-| Fuentes y perfiles | [`docs/fuentes_datos.md`](docs/fuentes_datos.md), [`docs/fuentes/`](docs/fuentes/) |
-| Modelo y arquitectura | [`docs/architecture.md`](docs/architecture.md) |
-| Decisiones del repo | [`docs/decisiones.md`](docs/decisiones.md) |
-| Calidad | [`docs/calidad_datos.md`](docs/calidad_datos.md) |
-| Pendientes | [`docs/roadmap.md`](docs/roadmap.md) |
+| entender las tablas y cómo se relacionan | [`docs/architecture.md`](docs/architecture.md) |
+| conocer cada archivo y sus particularidades | [`docs/fuentes/`](docs/fuentes/) |
+| ver las reglas de calidad | [`docs/calidad_datos.md`](docs/calidad_datos.md) |
+| saber por qué se hizo así | [`docs/decisiones.md`](docs/decisiones.md) |
+| ver lo hecho y lo que falta | [`docs/roadmap.md`](docs/roadmap.md) |
+
+## Probar cambios
+
+```powershell
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest -m "not integration"    # no necesita base ni internet
+```

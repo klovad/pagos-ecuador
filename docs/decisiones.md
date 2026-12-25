@@ -6,14 +6,14 @@ solo las propias de este repo.
 
 ## PG1. Repo propio, misma base, `ref` de solo lectura
 
-**Decisión (2026-12-16, pedida por el usuario, G15):** los sistemas de pago van en un repo
+**Decisión (2026-12-16, G15):** los sistemas de pago van en un repo
 aparte de banco-central-ecuador. Usa `benchmark_cartera_depositos` con el rol `bp_etl` y
 crea solo `meta_pagos`, `staging_pagos` y `pagos`. `ref` se lee y nunca se escribe (un test
 lo verifica). `marts_lectura` ve solo `pagos`.
 
 ## PG2. Solo datos públicos; nunca personas
 
-**Decisión (2026-12-16, con el usuario):** el detalle por persona (ordenante, beneficiario,
+**Decisión (2026-12-16):** el detalle por persona (ordenante, beneficiario,
 cédula, cuenta del cliente) solo existe en los archivos operativos del BCE, Banred y cada
 entidad, bajo sigilo bancario y LOPDP. No entra a este repo ni a la base compartida. Lo
 más fino aquí es la cuenta de la entidad en el BCE.
@@ -51,7 +51,7 @@ corresponden).
 
 ## PG7. Pago directo: la serie anual del PDF, y la CCE aparte
 
-**Decisión (2026-12-16, aprobada por el usuario con la propuesta):** no hay serie pública
+**Decisión (2026-12-16):** no hay serie pública
 mensual ni por entidad de pago directo. Se carga la anual de la ACH-TETR (Documento
 estadístico, 2015–2024) como `ACH_TETR` en `fact_sistema_pago_anio`. La CCE mensual va en
 `fact_cce_mes` y no se rotula como pago directo: su monto 2024 (19.689 musd) no es el de la

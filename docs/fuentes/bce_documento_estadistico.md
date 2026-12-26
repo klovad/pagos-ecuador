@@ -21,7 +21,7 @@ compensan en Banred y se liquidan en el BCE (en la CCE).
 | 2020 | 7.860,42 | 25,78 | 0,08 |
 | 2024 | 39.983,76 | 169,38 | 0,32 |
 
-La tabla trae además el PIB (dominio macro) y dos tasas de crecimiento (se calculan): no se
+La tabla trae además el PIB (dominio produccion) y dos tasas de crecimiento (se calculan): no se
 guardan.
 
 ## Trampas

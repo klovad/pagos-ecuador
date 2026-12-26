@@ -63,3 +63,11 @@ ACH-TETR (39.984).
 El JSON y el PDF vienen en millones: `_musd`. Las operaciones del PDF vienen en millones con
 2 decimales: `operaciones_millones`, sin inventar precisión. Las vistas mensuales pasan a
 `_musd`.
+
+## PG9. La razón al PIB propia es una consulta, no una vista
+
+**Decisión (2026-12-25):** el PIB es de `produccion` (G17). El contrato de integración no
+dice si un esquema de consumo puede tener vistas que lean el de otro dominio, y hoy ninguna
+lo hace. Una vista así ataría además las migraciones de `produccion` a este repo: Postgres
+no deja borrar una vista de la que depende otra. La razón queda como consulta en
+[`razon_pib.md`](razon_pib.md), con la comparación contra la que publica el BCE.

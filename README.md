@@ -81,6 +81,7 @@ SELECT * FROM pagos.vw_spi_mes ORDER BY 1 DESC LIMIT 12;
 |---|---|
 | entender las tablas y cómo se relacionan | [`docs/architecture.md`](docs/architecture.md) |
 | conocer cada archivo y sus particularidades | [`docs/fuentes/`](docs/fuentes/) |
+| calcular los pagos sobre el PIB | [`docs/razon_pib.md`](docs/razon_pib.md) |
 | ver las reglas de calidad | [`docs/calidad_datos.md`](docs/calidad_datos.md) |
 | saber por qué se hizo así | [`docs/decisiones.md`](docs/decisiones.md) |
 | ver lo hecho y lo que falta | [`docs/roadmap.md`](docs/roadmap.md) |

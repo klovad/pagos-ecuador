@@ -4,8 +4,8 @@ Perfil: docs/fuentes/bce_documento_estadistico.md. Se lee solo la tabla de pago 
 (transferencias electrónicas en tiempo real, ACH-TETR de Banred), la única serie pública
 de pago directo. La tabla trae año, valor (USD millones), número de operaciones
 (millones), PIB, grado de desarrollo (veces el PIB) y dos tasas de crecimiento; se guardan
-valor, operaciones y grado de desarrollo tal como se publican (el PIB es de macro y las
-tasas se calculan).
+valor, operaciones y grado de desarrollo tal como se publican (el PIB es de produccion
+y las tasas se calculan).
 
 El texto que acompaña la tabla en el PDF 2024 corre los años un lugar (atribuye a 2019 el
 valor de 2020): se lee la tabla, no el texto.
